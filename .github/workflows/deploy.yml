@@ -24,6 +24,4 @@ jobs:
         pip install pytest pytest-django
 
     - name: Ejecutar pruebas con Pytest
-      run: |
-        cd porras-asadero-app
-        pytest pedidos/tests.py --ds=config.settings
+      run: pytest --ds=core.settings
