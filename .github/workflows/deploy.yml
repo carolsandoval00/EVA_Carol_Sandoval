@@ -23,5 +23,5 @@ jobs:
         pip install -r requirements.txt
         pip install pytest pytest-django
 
-    - name: Ejecutar pruebas con Pytest
-      run: pytest --ds=core.settings
+    - name: Ejecutar pruebas
+      run: python manage.py test
