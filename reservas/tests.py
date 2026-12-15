@@ -134,10 +134,11 @@ class ReservasTest(TestCase):
         self.assertEqual(r.status_code, 200, r.content)
         self.assertTrue(Mesa.objects.filter(numero_mesa=9).exists())
 
+        # Las mesas son fijas: la vista no permite eliminarlas
         r = self.c.post(reverse('mesa_eliminar'), json.dumps({'numero_mesa': 9}),
                         content_type='application/json')
-        self.assertEqual(r.status_code, 200)
-        self.assertFalse(Mesa.objects.filter(numero_mesa=9).exists())
+        self.assertEqual(r.status_code, 403)
+        self.assertTrue(Mesa.objects.filter(numero_mesa=9).exists())
 
     def test_api_mesas(self):
         datos = self.c.get(reverse('api_mesas')).json()

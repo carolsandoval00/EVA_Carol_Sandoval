@@ -51,7 +51,7 @@ class UsuarioModelTest(TestCase):
 
     def test_rol_choices_validas(self):
         roles_validos = [r[0] for r in Usuario.ROLE_CHOICES]
-        self.assertEqual(roles_validos, ['ADMIN', 'CAJERO', 'MESERO'])
+        self.assertEqual(roles_validos, ['ADMIN', 'CAJERO', 'MESERO', 'COCINERA'])
         self.assertIn(self.usuario.rol, roles_validos)
 
     def test_tipo_documento_choices_validas(self):

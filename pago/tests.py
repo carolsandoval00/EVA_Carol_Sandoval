@@ -105,7 +105,7 @@ class PagoModelTest(TestCase):
             caja=self.caja,
             monto=Decimal('35000.00')
         )
-        self.assertEqual(str(pago), f'Pago #{pago.pk} – $35000.00')
+        self.assertEqual(str(pago), f'Recibo #{pago.pk} – $35000.00')
 
     def test_metodo_pago_choices_validas(self):
         metodos_validos = [choice[0] for choice in Pago.METODO_PAGO_CHOICES]
